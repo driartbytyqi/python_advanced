@@ -1,19 +1,11 @@
+from fastapi import FastAPI
+from routers import recipes, categoris
 
-from pydantic import BaseModel
+app= FastAPI()
 
+app.include_router(recipes.router, prefix="/recipes")
+app.include_router(categoris.router, prefix="/categoris")
 
-class CategoryBase(BaseModel):
-    name: str
-
-
-class CategoryCreate(CategoryBase):
-    pass
-
-
-class CategoryResponse(BaseModel):
-    id: int
-    name: str
-
-
-class Category(CategoryBase):
-    id: int
+@app.get("/")
+def home():
+    return {"message":"online Recipes Books"}
